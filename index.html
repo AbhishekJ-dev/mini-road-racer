@@ -1,93 +1,31 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#101827">
-  <title>Mini Road Racer</title>
-  <link rel="stylesheet" href="style.css">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#101b2b"><title>Mini Road Racer 3D</title>
+<link rel="stylesheet" href="style.css">
 </head>
 <body>
-  <main class="game-shell">
-    <header class="topbar">
-      <div>
-        <p class="eyebrow">ARCADE DRIVING</p>
-        <h1>Mini Road Racer</h1>
+<main class="app">
+  <header class="topbar"><div><p class="eyebrow">3D HIGHWAY EXPERIENCE</p><h1>MINI ROAD RACER <span>3D</span></h1></div>
+    <div class="header-actions"><button id="soundBtn" class="icon-btn" aria-label="Toggle sound">🔊 SOUND ON</button><button id="pauseBtn" class="icon-btn" disabled>Ⅱ PAUSE</button></div>
+  </header>
+  <section class="game-wrap">
+    <div id="gameHost" class="game-host">
+      <div class="hud hud-left"><div class="hud-card"><small>🏆 SCORE</small><strong id="score">0</strong></div><div class="hud-card"><small>LEVEL</small><strong id="level">1</strong></div></div>
+      <div class="progress"><div id="progressFill"></div></div>
+      <div class="hud hud-right"><div class="speed-card"><small>SPEED</small><strong><span id="speed">0</span><i>KM/H</i></strong></div><div class="record-card">★ BEST <b id="best">0</b><br>▮ BEST LEVEL <b id="bestLevel">1</b></div></div>
+      <div class="mobile-controls">
+        <div class="steering"><button data-control="left" aria-label="Steer left">❮</button><button data-control="right" aria-label="Steer right">❯</button></div>
+        <div class="pedals"><button data-control="brake" class="brake">BRAKE<br>▼</button><button data-control="accelerate" class="accelerate">ACCELERATE<br>▲</button></div>
       </div>
-      <div class="top-stats">
-        <div><span>LEVEL</span><strong id="level">1</strong></div>
-        <div><span>SCORE</span><strong id="score">0</strong></div>
-        <div><span>BEST SCORE</span><strong id="best">0</strong></div>
-        <div><span>BEST LEVEL</span><strong id="highestLevel">1</strong></div>
-      </div>
-    </header>
-
-    <section class="game-layout">
-      <div class="game-frame">
-        <canvas id="gameCanvas" width="900" height="600" aria-label="Car racing game"></canvas>
-        <div class="overlay" id="startOverlay">
-          <div class="overlay-card">
-            <p class="eyebrow">READY TO DRIVE?</p>
-            <h2>Own the road.</h2>
-            <p>Dodge traffic, stay inside the road edges and reach the finish line to advance.</p>
-            <button id="startBtn" class="primary-btn">Start race</button>
-            <p class="saved-note" id="savedSummary">Your records are saved on this device.</p>
-            <small>Keyboard: ← → or A / D · Speed: ↑ ↓ · Pause: P</small>
-          </div>
-        </div>
-        <div class="overlay hidden" id="endOverlay">
-          <div class="overlay-card">
-            <p class="eyebrow" id="endEyebrow">RACE OVER</p>
-            <h2 id="endTitle">Crashed!</h2>
-            <p id="endMessage">You hit another car. Try again!</p>
-            <button id="restartBtn" class="primary-btn">Race again</button>
-          </div>
-        </div>
-        <div class="hud-speed">
-          <span>SPEED</span>
-          <strong id="speedValue">0</strong><small>km/h</small>
-        </div>
-        <div class="hud-status" id="statusText">READY</div>
-      </div>
-
-      <aside class="control-panel">
-        <div class="panel-block">
-          <h3>Driving controls</h3>
-          <div class="steer-row">
-            <button id="leftBtn" class="control-btn" aria-label="Steer left">◀</button>
-            <button id="rightBtn" class="control-btn" aria-label="Steer right">▶</button>
-          </div>
-          <div class="pedal-row">
-            <button id="brakeBtn" class="pedal brake">BRAKE <b>▼</b></button>
-            <button id="accelerateBtn" class="pedal accel">ACCELERATE <b>▲</b></button>
-          </div>
-          <p class="hint">Hold the buttons to steer, brake or accelerate.</p>
-        </div>
-        <div class="panel-block">
-          <h3>Race progress</h3>
-          <div class="progress-label"><span>Finish line</span><strong id="progressText">0%</strong></div>
-          <div class="progress-track"><div id="progressBar"></div></div>
-          <p class="hint">Complete the distance to reach the next level. Every level gets faster.</p>
-        </div>
-        <div class="panel-block mini-stats">
-          <div><span>Distance</span><strong id="distance">0 m</strong></div>
-          <div><span>Traffic passed</span><strong id="passed">0</strong></div>
-          <div><span>Road limit</span><strong>Stay inside</strong></div>
-        </div>
-        <button id="pauseBtn" class="secondary-btn" disabled>Pause game</button>
-        <button id="exitBtn" class="exit-btn">Exit to main menu</button>
-        <div class="panel-block records-block">
-          <h3>Saved records</h3>
-          <div class="record-line"><span>Total races</span><strong id="totalRaces">0</strong></div>
-          <div class="record-line"><span>Highest level</span><strong id="recordLevel">1</strong></div>
-          <div class="record-line"><span>Best score</span><strong id="recordBest">0</strong></div>
-          <h4>Recent races</h4><ol id="raceHistory" class="race-history"><li>No races recorded yet.</li></ol>
-          <button id="clearRecordsBtn" class="text-btn" type="button">Clear saved records</button>
-        </div>
-      </aside>
-    </section>
-    <footer>Runs locally in your browser · No downloads, accounts or internet connection required</footer>
-  </main>
-  <script src="game.js"></script>
-</body>
-</html>
+      <div id="startOverlay" class="overlay"><div class="dialog"><p class="eyebrow">READY TO RACE?</p><h2>Own the highway.</h2><p>Drive through traffic, avoid collisions and reach the finish line to unlock the next level.</p><div class="record-summary">BEST SCORE <b id="menuBest">0</b> · HIGHEST LEVEL <b id="menuLevel">1</b></div><button id="startBtn" class="primary">START RACE</button><button id="instructionsBtn" class="secondary">HOW TO PLAY</button><button id="exitBtn" class="secondary">EXIT TO MENU</button><small>Keyboard: WASD / Arrow keys · Sound starts after you press Start.</small></div></div>
+      <div id="pauseOverlay" class="overlay hidden"><div class="dialog"><p class="eyebrow">RACE PAUSED</p><h2>Take a breath.</h2><button id="resumeBtn" class="primary">RESUME</button><button id="restartBtn" class="secondary">RESTART RACE</button><button id="menuBtn" class="secondary">EXIT TO MENU</button></div></div>
+      <div id="endOverlay" class="overlay hidden"><div class="dialog"><p class="eyebrow">RACE FINISHED</p><h2 id="endTitle">Race over</h2><p id="endText">Your result</p><button id="againBtn" class="primary">RACE AGAIN</button><button id="endMenuBtn" class="secondary">MAIN MENU</button></div></div>
+      <div id="toast" class="toast"></div>
+    </div>
+  </section>
+  <footer><span>WASD / ARROWS to drive · Mobile touch controls supported</span><span>Records are saved on this device</span></footer>
+</main>
+<script type="module" src="loader.js"></script>
+</body></html>

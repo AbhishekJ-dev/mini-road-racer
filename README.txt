@@ -1,44 +1,32 @@
-MINI ROAD RACER
-===============
+MINI ROAD RACER 3D — ADVANCED GRAPHICS & STARTUP FIX
 
-A small, responsive 2D arcade driving game made with plain HTML, CSS and JavaScript.
+START
+1. Extract the complete ZIP (right-click > Extract All).
+2. Open the extracted Mini_Road_Racer_3D_ADVANCED folder.
+3. Double-click START_GAME.bat.
+4. The launcher starts a local server and opens your browser automatically.
 
-HOW TO PLAY
------------
-1. Extract the ZIP file.
-2. Open index.html in Chrome, Edge or Firefox.
-3. Select Start race.
+REQUIREMENTS
+- Python 3 installed and available as `py` or `python`.
+- Internet connection to load Three.js from its CDN.
+- A browser with WebGL enabled.
+
+UPDATES
+- Fixed PowerShell Start-Process redirection error.
+- Launcher checks all required files and chooses a free port.
+- Enhanced highway shoulders, rumble strips, reflective studs, vehicle wheel hubs and lights.
+- Improved shadows, collision tolerance and frame-time handling.
 
 CONTROLS
---------
-Keyboard: Left/Right arrows or A/D to steer; Up to accelerate; Down to brake; P to pause/resume.
-On-screen controls: Hold the steering, brake and accelerate buttons.
+- Arrow keys or WASD to steer/accelerate/brake.
+- Use on-screen controls on touch devices.
+- Avoid traffic; collisions end the race.
 
-GAME RULES
-----------
-- Stay inside the white road-edge lines and avoid traffic.
-- Complete the finish progress bar to advance to the next level.
-- Every new level increases speed and traffic difficulty.
-- Every new race starts at Level 1.
-- Highest Level Reached is a permanent record and is not reset when you start again.
+NOTE
+The launcher and archive structure were checked in this build environment. Actual Windows browser gameplay should be tested on your PC before publishing.
 
-SAVED RECORDS
--------------
-The game saves these records in your browser's localStorage: best score, highest level reached, total races, and the 8 most recent race results. Records are saved when a race ends, when you exit to the main menu, and when the page is closed or refreshed during a race. The Clear saved records button deletes these records after confirmation.
+UPDATE NOTES (Collision + Visual Upgrade)
+- Traffic collisions now use the actual rendered car positions and body-to-body overlap dimensions. The crash is triggered only when the visible car bodies reach each other, rather than from the steering target position.
+- Updated sports-car body details, paint, glass, lighting, wheels, road surface texture, shadows and camera framing.
 
-Important: records are stored locally in the browser on this device. They do not automatically sync between devices or browsers. Clearing browser site data may remove them. For multi-device accounts/cloud saves, a backend and database would be required.
-
-EXIT OPTION
------------
-Use Exit to main menu to leave the current race and return to the start screen. The game cannot reliably close a browser tab/window by itself because browsers block websites from closing tabs the user opened. You can close the tab/window normally after exiting.
-
-ONLINE AND OFFLINE
-------------------
-The game uses no external libraries, fonts, images, APIs or network requests. It works offline by opening index.html directly and can be deployed to a static hosting service such as GitHub Pages, Netlify or Vercel.
-
-FILES
------
-index.html  - game layout and record display
-style.css   - responsive styling
-game.js     - game logic, controls, levels and local record storage
-README.txt  - instructions
+Collision update: traffic crashes are now detected by intersection of the visible car body bounding boxes, not an approximate centre-distance threshold. Road-edge crashes occur only when the visible player-car body crosses the road edge.
