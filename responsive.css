@@ -1,0 +1,12 @@
+/* Responsive layouts for desktop, tablet and mobile racing controls. */
+/* Responsive racing HUD and touch controls */
+button,input,select{font:inherit}
+.mobile{pointer-events:auto;align-items:center;justify-content:space-between;width:min(96vw,560px);gap:clamp(5px,1.5vw,12px);bottom:max(12px,env(safe-area-inset-bottom));}
+.mobile button{width:clamp(43px,10vw,62px);height:clamp(43px,10vw,62px);font-size:clamp(13px,2.5vw,20px);border-radius:15px;background:#061523dd;border:1px solid #7bdfff88;box-shadow:0 5px 18px #0008;touch-action:none;user-select:none}
+.mobile button:active{background:#087fa8}
+@media(max-width:900px){.topbar{right:10px;left:10px}.brand{font-size:11px}.actions{top:auto;bottom:92px;left:10px;right:10px;justify-content:flex-start;flex-wrap:wrap}.actions button{font-size:11px;padding:8px}.speedbox{width:100px;height:100px;bottom:90px;right:12px}.speedbox .speed{font-size:28px}.nitro{bottom:98px;width:145px}.nitro label{font-size:9px}.mobile{display:flex}.city-stat{display:none}}
+@media(max-width:560px){.topbar{display:block}.brand{display:inline-block;margin-bottom:6px}.stats{justify-content:flex-start;gap:5px}.stat{min-width:58px;padding:5px 7px}.stat b{font-size:14px}.stat small{font-size:7px}.actions{bottom:82px}.actions .player-chip{display:none}.speedbox{bottom:150px;width:82px;height:82px;border-width:3px}.speedbox .speed{font-size:23px}.speedbox small{font-size:8px}.nitro{bottom:158px;left:10px;width:115px}.mobile{bottom:max(8px,env(safe-area-inset-bottom));width:98vw}.mobile button{width:clamp(38px,11vw,52px);height:clamp(42px,12vw,56px);border-radius:12px;font-size:12px}.panel{max-height:92dvh;overflow:auto;padding:20px}.modal-screen{padding:10px;align-items:center}.modal-card{max-height:94dvh;padding:18px}.button-row{flex-direction:column}.unlock-box{flex-direction:column;text-align:center}.garage-list{grid-template-columns:1fr}}
+@media(orientation:portrait) and (max-width:900px){.mobile{bottom:max(8px,env(safe-area-inset-bottom))}.speedbox{bottom:145px}.nitro{bottom:153px}}
+
+@media(max-width:560px){.mobile{gap:5px;flex-wrap:wrap;justify-content:center}.mobile button{flex:1 1 42px;min-width:38px;max-width:58px}.actions{max-width:calc(100vw - 20px)}.stat{min-width:0;flex:1 1 auto}.brand{max-width:100%;overflow-wrap:anywhere}.modal-card{width:calc(100vw - 16px);padding:clamp(14px,4vw,20px)}.button-row>*{width:100%}}
+@media(orientation:landscape) and (max-height:520px){.mobile{bottom:5px}.mobile button{height:40px;width:46px}.modal-card{max-height:94dvh}.topbar{top:5px}.actions{top:60px}}
